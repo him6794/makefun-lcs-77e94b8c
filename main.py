@@ -10,17 +10,19 @@ def lcs_length(a, b):
         a, b = b, a  # a = longer (mask source), b = shorter (loop)
     if not b:
         return 0
-    masks = {}
-    get = masks.get
+    it = iter(a)
+    if all(ch in it for ch in b):
+        return len(b)
+    masks = [0] * 256
     for i, ch in enumerate(a):
-        masks[ch] = get(ch, 0) | (1 << i)
-    if not any(get(ch, 0) for ch in b):
+        masks[ch] |= (1 << i)
+    if not any(masks[ch] for ch in b):
         return 0
     # state bitvector: bit i set <=> LCS state for prefix of a
     s = 0
     for ch in b:
         # Allison-Dix bit-parallel recurrence
-        u = s | get(ch, 0)
+        u = s | masks[ch]
         s = (s << 1) | 1
         s = u & ~(u - s)
     return s.bit_count()
