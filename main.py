@@ -4,9 +4,8 @@ def lcs_length(a, b):
     """Bit-parallel LCS (Allison-Dix/Crochemore). Loop over the shorter
     string; masks are built from the longer one. Python ints serve as
     arbitrary-width bitvectors."""
-    # Work on bytes: iterating yields ints, cheaper than str char hashing.
-    a = a.encode()
-    b = b.encode()
+    if a == b:
+        return len(a)
     if len(a) < len(b):
         a, b = b, a  # a = longer (mask source), b = shorter (loop)
     if not b:
@@ -34,8 +33,8 @@ def main():
             break
     if name is None:
         return
-    with open(os.path.join(in_dir, name), 'r', encoding='utf-8') as f:
-        lines = f.read().splitlines()
+    with open(os.path.join(in_dir, name), 'rb') as f:
+        lines = f.read().split(b'\n')
     n = int(lines[0])
     out = []
     for i in range(n):
