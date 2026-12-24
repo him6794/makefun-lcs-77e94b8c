@@ -8,4 +8,4 @@ Bit-parallel LCS (Allison-Dix algorithm), iterating over the shorter string.
 
 Entry point: main.py (reads two strings from stdin, prints the LCS length).
 
-Bounty: https://make.fun/bounty/u-namduong-dev1809-lcs-blitz-fastest-exact-longest-77e94b8c
+[Bounty page](https://make.fun/bounty/u-namduong-dev1809-lcs-blitz-fastest-exact-longest-77e94b8c)
